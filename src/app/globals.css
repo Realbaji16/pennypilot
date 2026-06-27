@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Calm, warm palette — cream backgrounds, forest green, sage + terracotta accents */
+    --background: 43 38% 95%;
+    --foreground: 40 9% 13%;
+    --card: 44 50% 99%;
+    --card-foreground: 40 9% 13%;
+    --popover: 44 50% 99%;
+    --popover-foreground: 40 9% 13%;
+    --primary: 141 33% 17%;
+    --primary-foreground: 43 38% 96%;
+    --secondary: 90 16% 89%;
+    --secondary-foreground: 141 33% 17%;
+    --muted: 42 26% 91%;
+    --muted-foreground: 40 7% 42%;
+    --accent: 96 18% 88%;
+    --accent-foreground: 141 33% 17%;
+    --destructive: 8 58% 48%;
+    --destructive-foreground: 43 38% 97%;
+    --success: 141 36% 33%;
+    --success-foreground: 43 38% 97%;
+    --warning: 28 62% 50%;
+    --warning-foreground: 43 38% 97%;
+    --border: 40 22% 86%;
+    --input: 40 22% 86%;
+    --ring: 141 33% 28%;
+    --radius: 1rem;
+
+    /* Brand extras */
+    --sage: 137 20% 52%;
+    --terracotta: 24 52% 54%;
+  }
+
+  .dark {
+    /* Warm forest-dark — keeps the brand calm in dark mode */
+    --background: 141 22% 8%;
+    --foreground: 43 30% 92%;
+    --card: 141 18% 11%;
+    --card-foreground: 43 30% 92%;
+    --popover: 141 18% 11%;
+    --popover-foreground: 43 30% 92%;
+    --primary: 137 24% 58%;
+    --primary-foreground: 141 33% 9%;
+    --secondary: 141 13% 18%;
+    --secondary-foreground: 43 30% 92%;
+    --muted: 141 11% 16%;
+    --muted-foreground: 43 12% 64%;
+    --accent: 141 13% 19%;
+    --accent-foreground: 43 30% 92%;
+    --destructive: 8 52% 52%;
+    --destructive-foreground: 43 38% 97%;
+    --success: 141 40% 52%;
+    --success-foreground: 141 33% 9%;
+    --warning: 28 68% 58%;
+    --warning-foreground: 141 33% 9%;
+    --border: 141 11% 18%;
+    --input: 141 11% 18%;
+    --ring: 137 24% 50%;
+
+    --sage: 137 24% 58%;
+    --terracotta: 24 56% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+}
+
+/* Recharts tooltip dark-mode friendliness */
+.recharts-default-tooltip {
+  background: hsl(var(--popover)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+@media print {
+  aside,
+  header,
+  button,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .print\:space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+}
